@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>dozee</title>
+<meta name="claude:search" content="dozee is a cute pastel to-do list with a kawaii paper design, checkerboard background, bears and tulips. Tick tasks, filter done and undone, add more pages of tasks with a plus button. Saves in the browser and fits phones, tablets and desktops.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--ink:#4f6a8c;--pink:#e58a93;--blue:#c3d3e3;--cream:#f6ecd9}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;height:100%}
+body{
+ background-color:var(--cream);
+ background-image:conic-gradient(var(--blue) 25%,transparent 0 50%,var(--blue) 0 75%,transparent 0);
+ background-size:96px 96px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+ font-family:'Fredoka','Trebuchet MS',sans-serif;color:var(--ink);
+}
+.brand{margin:0;padding:8px 0 6px;font-weight:600;font-size:18px;letter-spacing:.18em;color:var(--ink);line-height:1;
+ background:var(--cream);border-radius:0 0 14px 14px;padding:8px 18px;text-align:center}
+.brand small{color:var(--pink);font-size:.8em;margin:0 .3em}
+.wrap{position:relative;flex:none;
+ width:min(100vw,560px,calc((100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) * 0.6667));
+ aspect-ratio:736/1104;container-type:inline-size;
+ background:url(bg.jpg) center/100% 100% no-repeat}
+.row{position:absolute;left:0;width:100%;top:calc((var(--y) - 19) / 1104 * 100%);height:calc(38 / 1104 * 100%)}
+.box{position:absolute;left:22.1%;top:0;width:5.2%;height:100%;border:0;background:transparent;padding:0;cursor:pointer;color:var(--pink);font-size:4.2cqw;line-height:1;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.row.done .box::after{content:"\2713";font-weight:700}
+.txt{position:absolute;left:29.9%;width:47.8%;top:0;height:100%;border:0;background:transparent;outline:0;font:500 3.3cqw 'Fredoka','Trebuchet MS',sans-serif;color:var(--ink);padding:0 0 .6cqw;display:block;text-overflow:ellipsis}
+@supports (-webkit-touch-callout:none){.txt{font-size:max(16px,3.3cqw)}}
+.row.done .txt{text-decoration:line-through;text-decoration-color:var(--pink);opacity:.55}
+.row.off{display:none}
+.box:focus-visible,.txt:focus-visible{outline:2px solid #f4c96a;outline-offset:1px;border-radius:6px}
+.pager{position:absolute;left:30%;width:40%;top:calc(314 / 1104 * 100%);height:calc(34 / 1104 * 100%);display:flex;align-items:center;justify-content:center;gap:5cqw;font-size:max(10px,2.8cqw);font-weight:500}
+.pager button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:max(14px,4cqw);cursor:pointer;padding:0 1cqw;line-height:1}
+.pager button:disabled{opacity:.25;cursor:default}
+.bar{position:absolute;left:26%;width:50%;top:calc(858 / 1104 * 100%);height:calc(62 / 1104 * 100%);display:flex;gap:1.6%}
+.bar button{flex:1;min-width:0;border:.5cqw solid #7f9bbb;border-radius:3cqw;background:#fbf3e4;color:var(--ink);font:500 max(9.5px,2.5cqw) 'Fredoka','Trebuchet MS',sans-serif;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.bar button[aria-pressed="true"]{background:#b9cde0;font-weight:600}
+.bar button.armed{background:#f2b6b6;color:#fff;border-color:var(--pink)}
+.bar .plus{flex:.6;background:var(--pink);border-color:var(--pink);color:#fff;font-size:max(16px,4.6cqw);font-weight:600;line-height:1}
+.bar button:focus-visible{outline:2px solid #f4c96a;outline-offset:1px}
+</style></head><body>
+<main class="wrap">
+<div class="row" style="--y:384"><button class="box" aria-label="Tick task 1"></button><input class="txt" maxlength="40" aria-label="Task 1" autocomplete="off"></div><div class="row" style="--y:458"><button class="box" aria-label="Tick task 2"></button><input class="txt" maxlength="40" aria-label="Task 2" autocomplete="off"></div><div class="row" style="--y:532"><button class="box" aria-label="Tick task 3"></button><input class="txt" maxlength="40" aria-label="Task 3" autocomplete="off"></div><div class="row" style="--y:605"><button class="box" aria-label="Tick task 4"></button><input class="txt" maxlength="40" aria-label="Task 4" autocomplete="off"></div><div class="row" style="--y:677"><button class="box" aria-label="Tick task 5"></button><input class="txt" maxlength="40" aria-label="Task 5" autocomplete="off"></div><div class="row" style="--y:751"><button class="box" aria-label="Tick task 6"></button><input class="txt" maxlength="40" aria-label="Task 6" autocomplete="off"></div><div class="row" style="--y:825"><button class="box" aria-label="Tick task 7"></button><input class="txt" maxlength="40" aria-label="Task 7" autocomplete="off"></div>
+<div class="pager" aria-label="Pages"><button id="pv" aria-label="Previous page">&#8249;</button><span id="pn">1 / 1</span><button id="nx" aria-label="Next page">&#8250;</button></div>
+<div class="bar"><button id="fu" aria-pressed="false">Undone</button><button id="fd" aria-pressed="false">Done</button><button id="cl">Clear</button><button id="ad" class="plus" aria-label="Add 7 more lines">+</button></div>
+</main>
+<script>
+(function(){
+var KEY='dozee-todo-v2',N=7,MAX=210,data=[],page=0,filter='all',armed=0,tm,idx=[];
+var rows=[].slice.call(document.querySelectorAll('.row'));
+try{
+ var s=JSON.parse(localStorage.getItem(KEY));
+ if(!s){var o=JSON.parse(localStorage.getItem('cute-todo-image-v1'));if(o)s=o}
+ if(s&&s.length)data=s;
+}catch(e){}
+while(data.length%N||!data.length)data.push({t:'',d:false});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function el(i){return document.getElementById(i)}
+function list(){
+ if(filter==='all')return null;
+ var l=[];data.forEach(function(t,i){if(filter==='done'?t.d:(t.t.trim()&&!t.d))l.push(i)});return l;
+}
+function render(){
+ var l=list(),total=l?l.length:data.length,pages=Math.max(1,Math.ceil(total/N));
+ if(page>pages-1)page=pages-1;if(page<0)page=0;
+ rows.forEach(function(r,k){
+  var inp=r.querySelector('.txt'),box=r.querySelector('.box'),p=page*N+k,j=l?(p<l.length?l[p]:-1):p;
+  idx[k]=j;
+  if(j<0){r.classList.add('off');return}
+  r.classList.remove('off');
+  if(document.activeElement!==inp)inp.value=data[j].t;
+  r.classList.toggle('done',data[j].d);
+  box.setAttribute('role','checkbox');box.setAttribute('aria-checked',data[j].d);
+ });
+ el('pn').textContent=(page+1)+' / '+pages;
+ el('pv').disabled=page===0;el('nx').disabled=page>=pages-1;
+ el('fu').setAttribute('aria-pressed',filter==='undone');
+ el('fd').setAttribute('aria-pressed',filter==='done');
+}
+rows.forEach(function(r,k){
+ var box=r.querySelector('.box'),inp=r.querySelector('.txt');
+ box.onclick=function(){var j=idx[k];if(j<0)return;if(!data[j].t.trim()){inp.focus();return}data[j].d=!data[j].d;save();render()};
+ inp.oninput=function(){var j=idx[k];if(j<0)return;data[j].t=inp.value;if(!inp.value.trim())data[j].d=false;save();r.classList.toggle('done',data[j].d)};
+ inp.onkeydown=function(e){if(e.key==='Enter'){var n=rows[k+1];if(n&&!n.classList.contains('off'))n.querySelector('.txt').focus()}};
+});
+el('pv').onclick=function(){page--;render()};
+el('nx').onclick=function(){page++;render()};
+function setF(f){filter=filter===f?'all':f;page=0;render()}
+el('fu').onclick=function(){setF('undone')};
+el('fd').onclick=function(){setF('done')};
+el('ad').onclick=function(){
+ if(data.length>=MAX)return;
+ for(var i=0;i<N;i++)data.push({t:'',d:false});
+ save();filter='all';page=data.length/N-1;render();rows[0].querySelector('.txt').focus();
+};
+var cl=el('cl');
+function reset(){armed=0;cl.textContent='Clear';cl.classList.remove('armed');clearTimeout(tm)}
+cl.onclick=function(){
+ if(!armed){armed=1;cl.textContent='Sure?';cl.classList.add('armed');tm=setTimeout(reset,2500);return}
+ data=[];while(data.length<N)data.push({t:'',d:false});save();filter='all';page=0;reset();render();
+};
+render();
+})();
+</script></body></html>
